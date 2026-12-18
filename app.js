@@ -33,6 +33,7 @@ function goStage(n){
   $('#'+map[n]).classList.add('active');
   currentStage=n; progressed.add(n); buildProgress();
   window.scrollTo({top:0,behavior:'smooth'});
+  if(n===1) buildVerifyGrid();                // 进入验证关才生成九宫格/加载九张图（密码门首屏不预拉）
   if(n===3) startTFT();                       // 进入装备关自动开始计时
   if(n===5 && window.__gashaponReset) window.__gashaponReset(); // 进入扭蛋关重置
   if(n===6) initCandles();                    // 进入终幕蜡烛关（旋转星空蛋糕）初始化
@@ -183,7 +184,10 @@ const verifyBtn=$('#verify-btn'),verifyGrid=$('#verify-grid'),verifyTip=$('#veri
 const VERIFY_ANSWER=[6,7,8];          // 寿星本人的 3 张照片（其余是猫/玩偶/插画）
 const VERIFY_TOTAL=9;
 const picked=new Set();
-(function buildVerifyGrid(){
+let verifyGridBuilt=false;
+function buildVerifyGrid(){
+  if(verifyGridBuilt)return;          // 只构建一次，避免重复加载
+  verifyGridBuilt=true;
   // 打乱顺序，避免答案位置固定
   const order=Array.from({length:VERIFY_TOTAL},(_,i)=>i+1);
   for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
@@ -201,7 +205,7 @@ const picked=new Set();
     });
     verifyGrid.appendChild(cell);
   });
-})();
+}
 verifyBtn.addEventListener('click',()=>{
   const ok=picked.size===VERIFY_ANSWER.length && VERIFY_ANSWER.every(n=>picked.has(n));
   if(!ok){
