@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="320" viewBox="0 0 420 320">
+  <defs>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c5393a"/><stop offset="1" stop-color="#7a1f20"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e7b4"/><stop offset="1" stop-color="#c8aa6e"/>
+    </linearGradient>
+    <style>.s{font-family:Georgia,'Microsoft YaHei',serif;fill:#c8aa6e}</style>
+  </defs>
+  <rect x="96" y="130" width="228" height="150" rx="8" fill="url(#box)" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="84" y="104" width="252" height="42" rx="8" fill="url(#box)" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="198" y="130" width="24" height="150" fill="url(#gold)"/>
+  <rect x="96" y="176" width="228" height="20" fill="url(#gold)"/>
+  <path d="M210 104 c-40-10-70-40-40-64 c18-14 40 26 40 64 c0-38 22-78 40-64 c30 24 0 54-40 64z" fill="url(#gold)"/>
+  <text x="210" y="60" class="s" font-size="16" text-anchor="middle">礼物图片位 · 待替换</text>
+  <text x="210" y="308" class="s" font-size="14" text-anchor="middle">assets/gift.svg</text>
+</svg>
