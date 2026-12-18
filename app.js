@@ -344,10 +344,10 @@ verifyNext.addEventListener('click',()=>goStage(2));
 
   function buildPool(){
     pool.innerHTML='';
-    // 配方所需材料 × 需要数量 + 真实装备干扰项（不含配方材料，避免落单）
+    // 配方所需材料 × 需要数量 + 真实装备干扰项（共 15 个基础装备）
     const list=[];
     for(let m=0;m<CONFIG.tftNeed;m++)CONFIG.tftRecipe.forEach(t=>list.push(t));
-    ['bow','rod','cloak','belt','sword'].forEach(t=>list.push(t)); // 干扰
+    ['bow','rod','cloak','belt','sword','cloak','bow','belt','rod'].forEach(t=>list.push(t)); // 9 个干扰，凑满 15
     list.sort(()=>Math.random()-.5);
     list.forEach((type,idx)=>{
       const d=document.createElement('div');
@@ -456,10 +456,17 @@ verifyNext.addEventListener('click',()=>goStage(2));
   });
   function showHint(n){
     if(!current||n>hintCount+1)return;
+    const list=$('#hint-list');
+    const existing=list.querySelector(`[data-hint="${n}"]`);
+    if(existing){
+      // 重复点击同一线索：不再追加，给已出现的线索文字做光晕增强
+      existing.classList.remove('glow');void existing.offsetWidth;existing.classList.add('glow');
+      return;
+    }
     hintCount=Math.max(hintCount,n);
-    const d=document.createElement('div');d.className='hint-item';
+    const d=document.createElement('div');d.className='hint-item';d.dataset.hint=n;
     d.innerHTML=`<b>提示 ${n}</b> ${current.hints[n-1]}`;
-    $('#hint-list').appendChild(d);
+    list.appendChild(d);
     if(n===1)$('#hint-2').disabled=false;
     if(n===2){$('#hint-1').disabled=true;$('#hint-2').disabled=true;}
   }
