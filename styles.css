@@ -380,10 +380,12 @@ button,input{font-family:inherit}
 .hint-item{padding:10px 14px;border-left:2px solid var(--cyan);background:rgba(11,198,227,.06);margin-bottom:8px;
   font-size:14px;color:var(--ink);animation:screenIn .35s}
 .hint-item b{color:var(--cyan);margin-right:8px}
-.guess-row,.gate-input-row{display:flex;gap:10px;max-width:400px;margin:16px auto}
-.guess-row input{flex:1;background:rgba(5,11,22,.8);border:1px solid var(--line);color:var(--ink);
+.gate-input-row{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.guess-row{display:flex;flex-direction:column;gap:12px;max-width:400px;margin:16px auto}
+.guess-row input{width:100%;box-sizing:border-box;background:rgba(5,11,22,.8);border:1px solid var(--line);color:var(--ink);
   padding:12px 16px;font-size:18px;letter-spacing:.1em;text-align:center;outline:none;border-radius:2px}
 .guess-row input:focus{border-color:var(--cyan)}
+.guess-row #guess-submit{align-self:center;min-width:150px}
 .guess-feedback{min-height:22px;font-size:14px;margin-top:8px}
 .guess-feedback.ok{color:var(--cyan)}
 .guess-feedback.no{color:#ff8a8a}
