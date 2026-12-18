@@ -510,24 +510,47 @@ button,input{font-family:inherit}
   filter:drop-shadow(0 0 5px rgba(108,196,255,.4));
   animation:starSoft 7s ease-in-out infinite alternate}
 
-/* 五次奖品罗列清单 */
-.gashapon-list{margin:18px auto 0;max-width:360px;padding:16px 18px;border-radius:14px;
-  --ink:#d2547a;
-  border:1.5px dashed color-mix(in srgb,var(--ink) 42%,transparent);
-  background:linear-gradient(160deg,rgba(255,250,243,.96),rgba(255,240,246,.92));
-  box-shadow:0 10px 26px rgba(0,0,0,.35)}
+/* 五次奖品罗列清单：星空扭蛋券同款风格 */
+.gashapon-list{margin:18px auto 0;max-width:360px;padding:20px 18px 18px;border-radius:16px;
+  --ink:#bfe9ff;
+  position:relative;overflow:hidden;
+  border:1px solid rgba(200,170,110,.5);
+  background:
+    radial-gradient(circle at 18% 20%,rgba(255,255,255,.95) 0 1.2px,transparent 2px),
+    radial-gradient(circle at 72% 30%,rgba(190,235,255,.9) 0 1px,transparent 2px),
+    radial-gradient(circle at 40% 78%,rgba(255,255,255,.8) 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 70%,rgba(150,220,255,.85) 0 1.4px,transparent 2.4px),
+    linear-gradient(150deg,rgba(8,16,34,.96),rgba(16,30,58,.94) 45%,rgba(6,12,26,.97)),
+    url('assets/gashapon.jpg') center/cover;
+  background-blend-mode:normal,normal,normal,normal,normal,soft-light;
+  box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 34px rgba(120,160,255,.28),inset 0 0 26px rgba(80,120,220,.18)}
+.gashapon-list::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(190,225,255,.4);
+  border-radius:11px;pointer-events:none;box-shadow:inset 0 0 18px rgba(120,180,255,.12)}
 .gashapon-list.hidden{display:none}
-.gl-title{font-family:"Comic Sans MS","STKaiti","楷体",cursive;font-size:15px;font-weight:900;
-  color:var(--ink);text-align:center;margin-bottom:10px;letter-spacing:.06em}
-.gl-items{display:flex;flex-direction:column;gap:7px}
-.gl-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:9px;
-  background:rgba(255,255,255,.7);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);
+.gl-title{position:relative;z-index:1;
+  color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.95) 0 .8px,transparent 1.5px),
+    radial-gradient(circle,rgba(190,235,255,.9) 0 .9px,transparent 1.7px),
+    linear-gradient(112deg,#f4fcff 0%,#8fd8ff 26%,#ffffff 48%,#5ab0ff 68%,#dff3ff 100%);
+  background-size:19px 19px,27px 27px,220% 100%;
+  background-position:0 0,9px 5px,0 0;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 5px rgba(150,220,255,.9)) drop-shadow(0 0 14px rgba(58,134,255,.6));
+  animation:starFlow 6s linear infinite;transform:none;
+  font-family:"Comic Sans MS","STKaiti","楷体",cursive;font-size:16px;font-weight:900;
+  text-align:center;margin-bottom:12px;letter-spacing:.06em}
+.gl-items{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.gl-item{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:10px;
+  background:rgba(10,22,44,.62);border:1px solid rgba(150,205,255,.3);
+  box-shadow:inset 0 0 14px rgba(120,180,255,.1);
   opacity:0;transform:translateY(10px) scale(.97);transition:opacity .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
 .gl-item.in{opacity:1;transform:none}
-.gl-ico{font-size:22px;line-height:1;flex:0 0 auto;width:30px;text-align:center}
+.gl-ico{font-size:22px;line-height:1;flex:0 0 auto;width:30px;text-align:center;
+  filter:drop-shadow(0 0 6px rgba(150,220,255,.55))}
 .gl-name{font-family:"Comic Sans MS","STKaiti","楷体",cursive;font-weight:900;font-size:14px;
-  color:var(--ink);white-space:nowrap;flex:0 0 auto}
-.gl-desc{font-size:11px;color:#7a6a63;line-height:1.35;text-align:right;margin-left:auto}
+  color:#dff3ff;text-shadow:0 0 8px rgba(120,200,255,.6);white-space:nowrap;flex:0 0 auto}
+.gl-desc{font-size:11px;color:#a9cfeb;line-height:1.35;text-align:right;margin-left:auto}
 
 /* ============ 关卡5 许愿旋转星空蛋糕（Canvas 粒子） ============ */
 .star-cake-stage{position:relative;margin:14px auto 4px;width:min(640px,100%);aspect-ratio:640/500;
