@@ -120,9 +120,11 @@
         </div>
       </div>
       <div class="success-layer hidden" id="puzzle-success">
-        <div class="success-emoji">✦</div>
-        <h3>拼好啦，我们的样子完整了</h3>
-        <button class="btn btn-primary" data-next="3">收下这段回忆 →</button>
+        <div class="modal-card puzzle-card">
+          <div class="success-emoji">✦</div>
+          <h3>拼好啦，我们的样子完整了</h3>
+          <button class="btn btn-primary" data-next="3">收下这段回忆 →</button>
+        </div>
       </div>
     </div>
   </section>
@@ -157,10 +159,13 @@
       </div>
 
       <div class="result-layer hidden" id="tft-result">
-        <h3 id="tft-result-title">锻造成功！</h3>
-        <p id="tft-result-desc"></p>
-        <button class="btn btn-primary" id="tft-next">进入下一关 →</button>
-        <button class="btn btn-ghost hidden" id="tft-retry">再试一次</button>
+        <div class="modal-card tft-result-card">
+          <div class="success-emoji" id="tft-result-emoji">✦</div>
+          <h3 id="tft-result-title">锻造成功！</h3>
+          <p id="tft-result-desc"></p>
+          <button class="btn btn-primary" id="tft-next">进入下一关 →</button>
+          <button class="btn btn-primary hidden" id="tft-retry">再来一局 ↻</button>
+        </div>
       </div>
     </div>
   </section>
