@@ -3,7 +3,7 @@
    ============================================================ */
 const CONFIG = {
   password: '1121',                    // 进入口令
-  giftWish: 'TO亲爱的卜继宇: 30大寿快乐呀！\n希望所有的祝福语都在你身上应验。\n人生这么辽阔，除了往高处走，也可以四处走。\n祝愿我们越来越来好，有幸与你相伴，我们向明天走远。', // 贺卡祝福语
+  giftWish: 'TO亲爱的卜继宇：\n30大寿快乐呀！\n希望所有的祝福语都在你身上应验。\n人生这么辽阔，除了往高处走，也可以四处走。\n祝愿我们越来越来好，有幸与你相伴，我们向明天走远。', // 贺卡祝福语（首句名称与祝福分两行）
   tftTarget: '坚定之心',                // 目标成装
   tftRecipe: ['armor','fist'],         // 配方：锁子甲 + 拳套（界面不提示，寿星自己知道）
   tftNeed: 3,                          // 需要合成的成装数量
@@ -774,23 +774,38 @@ function initCandles(){
     btn.textContent=on?'♫':'♪';
     btn.title=on?'关闭音乐':'开启音乐';
   }
-  function play(){const p=audio.play();if(p&&p.catch)p.catch(()=>{});} // 自动播放被拦截时静默
+  function play(){
+    audio.muted=false; // 解除静音，确保自动播放时用户能听到
+    const p=audio.play();
+    if(p&&p.then)p.then(()=>setUI(true)).catch(()=>{}); // 被浏览器拦截时静默等待下次交互
+  }
   function pause(){audio.pause();}
 
   btn.addEventListener('click',()=>{
     if(playing){pause();setUI(false);}
     else{play();setUI(true);}
   });
-  // 浏览器要求用户交互后才能播放：首次任意交互（点按钮除外）即自动开启背景音乐
+
+  // 页面打开即尝试自动播放：先静音起播（浏览器允许静音自动播放），再解除静音
+  // 这样即使有自动播放限制，音乐也能随页面加载开始，首次交互再兜底确保有声
+  audio.muted=true;
+  const kick=audio.play();
+  if(kick&&kick.then){
+    kick.then(()=>{ audio.muted=false; setUI(true); }).catch(()=>{});
+  }
   let autoStarted=false;
-  const autoStart=(e)=>{
-    if(autoStarted||btn.contains(e.target))return; // 点音乐按钮本身交给按钮逻辑
-    autoStarted=true;play();setUI(true);
+  const autoStart=()=>{
+    if(autoStarted)return;
+    autoStarted=true;
+    if(!playing)play();else audio.muted=false; // 已静音播放则解除静音
+    setUI(true);
     document.removeEventListener('pointerdown',autoStart,true);
     document.removeEventListener('keydown',autoStart,true);
+    document.removeEventListener('touchstart',autoStart,true);
   };
   document.addEventListener('pointerdown',autoStart,true);
   document.addEventListener('keydown',autoStart,true);
+  document.addEventListener('touchstart',autoStart,true);
   audio.addEventListener('error',()=>{setUI(false);btn.title='音乐加载失败';});
   window.__bgm=audio;
 })();
