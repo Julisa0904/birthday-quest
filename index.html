@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>三十岁 · 峡谷生日奇遇</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- 峡谷地图背景（淡化铺底） -->
+<div class="valley-bg" aria-hidden="true"></div>
+<!-- 环境粒子层 -->
+<canvas id="fx-canvas"></canvas>
+<div class="rift-glow"></div>
+
+<!-- Q版角色装饰：剪刀手格温 & 峡谷小伙伴 -->
+<div class="char-decor" aria-hidden="true">
+  <div class="char-gwen"><img src="assets/gwen.png" alt="" /></div>
+  <div class="char-mini m1">🐺</div>
+  <div class="char-mini m2">🔮</div>
+  <div class="char-mini m3">🧪</div>
+  <div class="char-mini m4">✦</div>
+</div>
+
+<!-- 背景音乐开关 -->
+<button class="audio-toggle" id="audio-toggle" aria-label="背景音乐开关" title="背景音乐">♪</button>
+
+<!-- 顶部导航：关卡进度 -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">✦</span>
+    <span class="brand-name">峡谷秘境</span>
+    <span class="brand-sub">HAPPY 30TH BIRTHDAY</span>
+  </div>
+  <nav class="progress" id="progress" aria-label="关卡进度"></nav>
+</header>
+
+<!-- Q版英雄伙伴：峡谷两侧悬浮助阵 -->
+<div class="qhero-decor" aria-hidden="true">
+  <div class="qhero q1"><img src="assets/qhero-1.png" alt="" /></div>
+  <div class="qhero q2"><img src="assets/qhero-2.png" alt="" /></div>
+  <div class="qhero q3"><img src="assets/qhero-3.png" alt="" /></div>
+  <div class="qhero q4"><img src="assets/qhero-4.png" alt="" /></div>
+  <div class="qhero q5"><img src="assets/qhero-5.png" alt="" /></div>
+  <div class="qhero q6"><img src="assets/qhero-6.png" alt="" /></div>
+</div>
+
+<!-- 童趣图标美陈：泡泡机/点赞/玫瑰/爱心气球/蝴蝶结/猫爪/蛋糕 -->
+<div class="icon-decor" aria-hidden="true">
+  <div class="deco d1"><img src="assets/decor-icon-1.png" alt="" /></div>
+  <div class="deco d2"><img src="assets/decor-icon-2.png" alt="" /></div>
+  <div class="deco d3"><img src="assets/decor-icon-3.png" alt="" /></div>
+  <div class="deco d4"><img src="assets/decor-icon-4.png" alt="" /></div>
+  <div class="deco d5"><img src="assets/decor-icon-5.png" alt="" /></div>
+  <div class="deco d6"><img src="assets/decor-icon-6.png" alt="" /></div>
+  <div class="deco d7"><img src="assets/decor-icon-7.png" alt="" /></div>
+</div>
+
+<main class="stage-wrap" id="stage-wrap">
+
+  <!-- ============ 关卡 0：密码门 ============ -->
+  <section class="screen active" id="screen-gate" data-stage="0">
+    <div class="gate-card rune-frame">
+      <div class="sigil">ᛉ</div>
+      <div class="title-fx">
+        <h1 class="title">欢迎来到只为你存在的峡谷</h1>
+        <canvas id="gate-title-fx" aria-hidden="true"></canvas>
+      </div>
+      <p class="subtitle">输入今天专属的密码，开启今天的惊喜</p>
+      <div class="gate-input-row">
+        <input id="password-input" type="password" inputmode="numeric" placeholder="密码" autocomplete="off" maxlength="12" />
+        <button class="btn btn-primary" id="password-submit">开启</button>
+      </div>
+      <p class="hint" id="gate-hint">不对哦，再想想～</p>
+      <p class="tiny">提示：一串有意义的数字</p>
+    </div>
+  </section>
+
+  <!-- ============ 关卡 1：真人验证 ============ -->
+  <section class="screen" id="screen-verify" data-stage="1">
+    <div class="panel rune-frame verify-panel">
+      <div class="stage-tag">第一幕 · 先认认人</div>
+      <h2 class="title-sm">九张里挑出寿星本人</h2>
+      <p class="subtitle">把他本人都找出来（有 3 张），才算确认过眼神</p>
+
+      <!-- 九宫格选图：找出寿星本人 -->
+      <div class="verify-grid" id="verify-grid"></div>
+      <div class="verify-tip" id="verify-tip">点选你认为是寿星的照片</div>
+
+      <!-- 验证通过：羁绊双人照片 -->
+      <div class="reveal-layer" id="reveal-layer" aria-hidden="true">
+        <div class="reveal-photo tilt-in">
+          <img src="assets/bond.jpg" alt="我们的羁绊" />
+          <div class="reveal-stamp">是你 ✓</div>
+          <div class="heart-float">♥</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="verify-btn">确认，就是这些</button>
+      <button class="btn btn-ghost btn-lg hidden" id="verify-next">出发，进入下一关 →</button>
+    </div>
+  </section>
+
+  <!-- ============ 关卡 2：游戏一 不规则拼图 ============ -->
+  <section class="screen" id="screen-puzzle" data-stage="2">
+    <div class="panel rune-frame">
+      <div class="stage-tag">第二幕 · 回忆拼图</div>
+      <h2 class="title-sm">把我们的回忆拼回来</h2>
+      <p class="subtitle">九块碎片，藏着我们一起笑过的样子</p>
+      <div class="puzzle-layout">
+        <div class="puzzle-board" id="puzzle-board"></div>
+        <div class="puzzle-side">
+          <div class="preview-box">
+            <div class="preview-label">小抄（偷偷看）</div>
+            <img src="assets/couple.jpg" alt="参考图" />
+          </div>
+          <p class="tip-line">点一下选中，再点一下交换</p>
+          <div class="status-chip" id="puzzle-status">已归位 0 / 9</div>
+        </div>
+      </div>
+      <div class="success-layer hidden" id="puzzle-success">
+        <div class="success-emoji">✦</div>
+        <h3>拼好啦，我们的样子完整了</h3>
+        <button class="btn btn-primary" data-next="3">收下这段回忆 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 关卡 3：游戏二 云顶之弈装备拼拼乐 ============ -->
+  <section class="screen" id="screen-tft" data-stage="3">
+    <div class="panel rune-frame">
+      <div class="stage-tag">第三幕 · 峡谷锻造 · S19</div>
+      <h2 class="title-sm">手速锻造挑战</h2>
+      <p class="subtitle">10 秒，3 件成装。你懂的，不用我多说</p>
+
+      <div class="tft-timer-wrap">
+        <div class="timer-num" id="tft-timer-num">10.0</div>
+        <div class="timer-bar"><div class="timer-fill" id="tft-timer-fill"></div></div>
+      </div>
+
+      <!-- 配方不提示：寿星自己知道；但目标成装要亮出来 -->
+      <div class="tft-mystery">真正的默契，从不需要说明书 <span>✦</span></div>
+
+      <div class="tft-goal">
+        <div class="tft-goal-card"><img src="assets/heart-raw.png" alt="目标成装 · 坚定之心" /></div>
+        <p class="tft-goal-line">本场要锻造的，就是它 —— <b>坚定之心</b></p>
+      </div>
+
+      <div class="tft-slots" id="tft-craft-slots"></div>
+
+      <p class="subtitle" style="margin-top:16px">挑两件配一配 · 已合成 <b id="tft-count" style="color:var(--cyan)">0</b> / 3</p>
+      <div class="tft-pool" id="tft-pool"></div>
+
+      <div class="action-row" style="margin-top:18px">
+        <button class="btn btn-ghost btn-sm" id="tft-reset">再来一局</button>
+      </div>
+
+      <div class="result-layer hidden" id="tft-result">
+        <h3 id="tft-result-title">锻造成功！</h3>
+        <p id="tft-result-desc"></p>
+        <button class="btn btn-primary" id="tft-next">进入下一关 →</button>
+        <button class="btn btn-ghost hidden" id="tft-retry">再试一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 关卡 4：游戏三 狼人杀猜单词 ============ -->
+  <section class="screen" id="screen-werewolf" data-stage="4">
+    <div class="panel rune-frame">
+      <div class="stage-tag">第四幕 · 狼人杀 · 猜词局</div>
+      <h2 class="title-sm">抽张身份牌，今晚你是谁？</h2>
+      <p class="subtitle">身份不同，谜题不同。卡住了就喊我给线索</p>
+
+      <div class="identity-row" id="identity-row">
+        <button class="identity-card" data-role="werewolf">
+          <span class="ic-icon"><img src="assets/role-werewolf.png" alt="狼人" /></span><span class="ic-name">狼人</span>
+        </button>
+        <button class="identity-card" data-role="seer">
+          <span class="ic-icon"><img src="assets/role-seer.webp" alt="预言家" /></span><span class="ic-name">预言家</span>
+        </button>
+        <button class="identity-card" data-role="witch">
+          <span class="ic-icon"><img src="assets/role-witch.webp" alt="女巫" /></span><span class="ic-name">女巫</span>
+        </button>
+      </div>
+
+      <div class="riddle-box hidden" id="riddle-box">
+        <div class="riddle-role" id="riddle-role">狼人</div>
+        <p class="riddle-text" id="riddle-text"></p>
+        <div class="hint-list" id="hint-list"></div>
+        <div class="guess-row">
+          <input id="guess-input" type="text" placeholder="写下你猜的单词" autocomplete="off" />
+          <button class="btn btn-primary" id="guess-submit">作答</button>
+        </div>
+        <p class="guess-feedback" id="guess-feedback"></p>
+        <div class="hint-actions">
+          <button class="btn btn-ghost btn-sm" id="hint-1">给点线索 1</button>
+          <button class="btn btn-ghost btn-sm" id="hint-2" disabled>给点线索 2</button>
+        </div>
+      </div>
+
+      <div class="result-layer hidden" id="werewolf-result">
+        <h3>猜中啦，不愧是你！</h3>
+        <p id="werewolf-result-desc"></p>
+        <button class="btn btn-primary" data-next="5">进入下一关 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 关卡 5：星空扭蛋机（扭 5 次） ============ -->
+  <section class="screen" id="screen-gashapon" data-stage="5">
+    <div class="panel rune-frame gashapon-panel">
+      <div class="stage-tag">第五幕 · 星空扭蛋机</div>
+      <h2 class="title-sm">扭五次，每一颗都是给你的偏爱</h2>
+      <p class="subtitle">转动旋钮，五份专属好礼等你拿</p>
+
+      <div class="gashapon-scene">
+        <div class="gashapon-machine" id="gashapon-machine">
+          <img src="assets/gashapon.jpg" alt="星空扭蛋机" />
+          <div class="gashapon-knob" id="gashapon-knob" aria-hidden="true"></div>
+        </div>
+        <div class="gashapon-tray" id="gashapon-tray" aria-label="已获得的扭蛋"></div>
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="gashapon-spin">🌀 扭一次</button>
+      <p class="gashapon-status" id="gashapon-status">第 0 / 5 次 · 好运正在等你</p>
+
+      <!-- 中奖券展示 -->
+      <div class="gashapon-prize hidden" id="gashapon-prize">
+        <div class="gp-capsule" id="gp-capsule">🔮</div>
+        <div class="gp-card">
+          <div class="sp-icon" id="gp-icon">🎁</div>
+          <div class="sp-name" id="gp-name">惊喜大礼券</div>
+          <div class="sp-desc" id="gp-desc"></div>
+        </div>
+      </div>
+
+      <!-- 五次奖品清单：抽到的奖品逐条罗列 -->
+      <div class="gashapon-list hidden" id="gashapon-list">
+        <div class="gl-title">✦ 我的五份偏爱</div>
+        <div class="gl-items" id="gl-items"></div>
+      </div>
+
+      <!-- 惊喜大礼券：礼物盒由小到大弹出，配文 + 去吹蜡烛按钮 -->
+      <div class="gift-pop-layer hidden" id="gift-pop" aria-live="polite">
+        <div class="gift-pop-box"><img src="assets/gift-box.png" alt="生日礼物盒" /></div>
+        <div class="gift-pop-text">
+          <h3>🎁 惊喜大礼券！</h3>
+          <p>吹蜡烛许愿之后，会揭晓神秘大礼</p>
+        </div>
+        <button class="btn btn-primary btn-lg gift-go-btn" data-next="6">去吹蜡烛 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 关卡 6（终幕）：许愿旋转蛋糕 + 礼物贺卡 ============ -->
+  <section class="screen" id="screen-candle" data-stage="6">
+    <div class="panel rune-frame">
+      <div class="stage-tag">终幕 · 许个愿吧</div>
+      <h2 class="title-sm">深呼吸，把愿望吹向三十岁</h2>
+      <p class="subtitle">烛光已经亮起，点 blow 把愿望交给星空</p>
+      <div class="star-cake-stage" id="star-cake-stage">
+        <canvas id="cake-canvas" width="640" height="500"></canvas>
+        <div class="puff" id="puff"></div>
+      </div>
+      <button class="btn btn-primary btn-lg" id="blow-btn">🌬 Blow · 吹灭它</button>
+      <div class="wish-text hidden" id="wish-text">✦ 愿望已送达峡谷 ✦</div>
+
+      <!-- 礼物贺卡：吹完蜡烛后揭晓，照片为寿星捧蛋糕 -->
+      <div class="gift-layer hidden" id="gift-layer">
+        <div class="gift-card">
+          <div class="gift-sparkles">✦ ✧ ✦</div>
+          <h2>Happy Birthday!</h2>
+          <div class="gift-image"><img src="assets/cake-hug.png" alt="寿星捧蛋糕 · 三十岁生日快乐" /></div>
+          <p class="gift-wish" id="gift-wish"></p>
+          <div class="gift-hint"><span>🎁</span> 快去门口的鞋柜里找自己的礼物吧</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
